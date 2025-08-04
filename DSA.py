@@ -49,13 +49,17 @@ class Queue:
         self.arr.append(item)
     def Dequeue(self):
         if not self.is_Empty():
-           self.arr.pop(0)
-        return
+           return self.arr.pop(0)
+        
     def is_Empty(self):
         return len(self.arr)==0
     def Display(self):
         print(self.arr)
+    def peek(self):
+        if len(self.arr):
+          return self.arr[0].data
 queue=Queue()
+
 queue.Enqueue(1)
 queue.Enqueue(2)
 queue.Enqueue(3)
@@ -345,21 +349,21 @@ class doublylinkedlist:
 if __name__=='__main__':
     dlinkelist=doublylinkedlist()
     print("Doubly Linked List")
-    dlinkelist.append(1)
-    dlinkelist.append(3)
-    dlinkelist.append(5)
-    dlinkelist.append(7)
-    dlinkelist.append(8)
-    dlinkelist.insert_at_beginning(1)
-    dlinkelist.insert_in_middle(2,1)
-    dlinkelist.insert_in_middle(4,3)
-    dlinkelist.delete_head()
-    print(dlinkelist.delete_head())
-    print(dlinkelist.delete_End())
-    print(dlinkelist.delete_middle(3))
-    print(dlinkelist.search(2))
+    # dlinkelist.append(1)
+    # dlinkelist.append(3)
+    # dlinkelist.append(5)
+    # dlinkelist.append(7)
+    # dlinkelist.append(8)
+    # dlinkelist.insert_at_beginning(1)
+    # dlinkelist.insert_in_middle(2,1)
+    # dlinkelist.insert_in_middle(4,3)
+    # dlinkelist.delete_head()
+    # print(dlinkelist.delete_head())
+    # print(dlinkelist.delete_End())
+    # print(dlinkelist.delete_middle(3))
+    # print(dlinkelist.search(2))
 
-    dlinkelist.printllist()
+    # dlinkelist.printllist()
 
 class circularlinkedlist:
     def __init__(self) -> None:
@@ -431,3 +435,65 @@ if __name__=='__main__':
     cdlinkedlist.append(6)
     cdlinkedlist.append(8)
     cdlinkedlist.print_list()
+
+class Node:
+    def __init__(self,data) -> None:
+        self.data=data
+        self.left=None
+        self.right=None
+class BinaryTree:
+    def __init__(self,data) -> None:
+        self.root=Node(data)
+    def preorder(self,start,traversal):
+        if start is None:
+            return
+        traversal.append(start.data)
+        self.preorder(start.left,traversal)
+        self.preorder(start.right,traversal)
+        return traversal
+    def inorder(self,start,traversal):
+        if start is None:
+            return
+        
+        self.inorder(start.left,traversal)
+        traversal.append(start.data)
+        self.inorder(start.right,traversal)
+        return traversal
+    def postorder(self,start,traversal):
+        if start is None:
+            return
+        
+        self.postorder(start.left,traversal)
+        self.postorder(start.right,traversal)
+        traversal.append(start.data)
+        return traversal
+    def levelordertraversal(self,start):
+        if start is None:
+            return
+        queue=Queue()
+        
+        queue.Enqueue(start)
+        arr=[]
+        node=Node
+        while len(queue.arr)>0:
+             arr.append(queue.peek())
+             
+             node=queue.Dequeue()
+             if node.left: # type: ignore
+                queue.Enqueue(node.left) # type: ignore
+             if node.right: # type: ignore
+                queue.Enqueue(node.right) # type: ignore
+        return arr
+
+tree=BinaryTree(3)
+print("Binary Tree")
+tree.root.left=Node(4)
+tree.root.left.left=Node(6)
+tree.root.left.right=Node(7)
+tree.root.right=Node(5)
+tree.root.right.left=Node(8)
+tree.root.right.right=Node(9)
+print(tree.preorder(tree.root,[]))
+print(tree.inorder(tree.root,[]))
+print(tree.postorder(tree.root,[]))
+print(tree.levelordertraversal(tree.root))
