@@ -1,0 +1,20 @@
+body{
+    background-color: aliceblue;
+}
+#gamecontainer{
+    background-color: aqua;
+}
+#gameboard{
+    border-top: 2px solid;
+    text-align: center;
+    margin-left: 320px;
+    border-bottom: 2px solid;
+}
+#scoretext{
+    font-size: 100px;
+    text-align: center;
+}
+#reset{
+    margin-left: 50%;
+    font-size: large;
+}

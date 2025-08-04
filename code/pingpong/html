@@ -1,0 +1,11 @@
+< !DOCTYPE html>
+<head>
+    <title>PingPong</title>
+</head>
+<body>
+    <div id="gamecontainer">
+        <canvas id="gameboard" height="500" width="500"></canvas>
+        <div id="scoretext">0:0</div>
+        <button id="reset">reset</button>
+    </div>
+</body>>

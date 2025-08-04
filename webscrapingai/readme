@@ -1,0 +1,6 @@
+install requirements
+pip install requirements.txt
+run main.py
+python -m streamlit run .\main.py
+install ollama
+geckodriver for firefox for using selenium

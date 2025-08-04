@@ -1,0 +1,22 @@
+
+def kidsWithCandies(self, candies: list[int], extraCandies: int) -> list[bool]:
+        mx = candies[0]
+        gcd1=[]
+        for i in range(len(candies)):
+            gcd=candies[i]+int(extraCandies)
+            gcd1.append(gcd)
+            def largest(candies):
+                
+                for i in range(1, len(candies)):
+                   if candies[i] > mx:
+                      mx = candies[i]
+                      
+                return mx
+        for i in gcd1: 
+            print(gcd1) 
+            if i>mx:
+               return True
+            else:
+               return False
+        return (gcd1)
+print(kidsWithCandies("",[1,2,3,5,1,3], 3))
